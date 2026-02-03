@@ -155,7 +155,8 @@ function ordenarDesc() {
   // TODO: ordenar el array de mayor a menor
   // TODO: llamar a render()
 
-  
+  notas.sort();
+  render();
 
 }
 
@@ -166,6 +167,9 @@ function ordenarDesc() {
 function limpiarTodo() {
   // TODO: vaciar el array de notas
   // TODO: llamar a render()
+  notas.values("");
+  render();
+
 }
 
 
@@ -182,6 +186,9 @@ function limpiarTodo() {
 function render() {
   // TODO: llamar a pintarLista()
   // TODO: llamar a pintarResumen()
+
+  pintarLista();
+  pintarResumen();
 }
 
 /**
@@ -192,6 +199,12 @@ function pintarLista() {
   // TODO: vaciar listaNotas (innerHTML)
   // TODO: recorrer "notas" y crear un <li> por cada nota
   // TODO: añadir cada <li> al <ul>
+
+  salidaNotas.innerHTML=``
+
+  for (i=0;i<notas.length;i++){
+    
+  }
 }
 
 /**
@@ -222,6 +235,15 @@ function pintarResumen() {
  */
 function calcularMedia(array) {
   // TODO: sumar todos los elementos y dividir entre array.length
+  const media=0;
+
+  for (i=0;i<notas.length;i++){
+   notas[i]+=media; 
+  }
+  
+  media=media/notas.length;
+
+  return media;
 }
 
 /**
@@ -231,6 +253,15 @@ function calcularMedia(array) {
  */
 function calcularMax(array) {
   // TODO: recorrer y guardar el máximo
+  const mayor=0;
+
+  for (i=0;i<notas.length;i++){
+    if (notas[i]>mayor){
+      mayor=notas[i];
+    }
+  }
+
+  return mayor;
 }
 
 /**
@@ -240,6 +271,15 @@ function calcularMax(array) {
  */
 function calcularMin(array) {
   // TODO: recorrer y guardar el mínimo
+  const menor=0;
+
+  for (i=0;i<notas.length;i++){
+    if (notas[i]>mayor){
+      mayor=notas[i];
+    }
+  }
+
+  return menor;
 }
 
 /**
@@ -249,6 +289,15 @@ function calcularMin(array) {
  */
 function contarAprobados(array) {
   // TODO: recorrer y contar >= 5
+  const aprobado=0;
+
+  for (i=0;i<notas.length;i++){
+    if (notas[i]>=5){
+      aprobado++;
+    }
+  }
+
+  return aprobado;
 }
 
 
@@ -266,6 +315,12 @@ function mostrarMensaje(texto) {
   // TODO: mostrar texto
   // TODO: programar que se borre después de X ms con setTimeout
   // TODO (opcional): si llega otro error antes de borrarse, evitar solapes
+  texto.innerHTML = mensaje;
+    texto.style.color="red";
+
+    setTimeout(() => {
+        texto.innerHTML = "";
+    },2000);
 }
 
 /**
@@ -273,5 +328,5 @@ function mostrarMensaje(texto) {
  * @returns {void}
  */
 function limpiarMensaje() {
-
+  
 }
