@@ -221,7 +221,17 @@ function pintarResumen() {
   // TODO: si no hay notas, mostrar "Aún no hay notas."
   // TODO: si hay notas, calcular todos los valores (media, max, min, etc.)
   // TODO: construir un texto resumen y asignarlo a txtResumen.textContent
-}
+
+  if (notas==""){
+    mostrarMensaje("Aún no hay notas")
+  }else{
+    calcularMedia();
+    calcularMax();
+    calcularMin();
+    contarAprobados();
+  }
+
+};
 
 
 /* ==========================================================
@@ -328,5 +338,5 @@ function mostrarMensaje(texto) {
  * @returns {void}
  */
 function limpiarMensaje() {
-  
+  mostrarMensaje("");
 }
