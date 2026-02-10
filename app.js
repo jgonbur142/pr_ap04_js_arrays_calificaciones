@@ -17,6 +17,8 @@
  */
 let notas = []; // TODO: este array será el que uses en toda la práctica
 
+const TIEMPO_MENSAJE_ERROR = 2000; //es preferible crear el tiempo como constante
+
 
 /* ==========================================================
    2) REFERENCIAS AL DOM
@@ -76,8 +78,9 @@ function init() {
   // TODO: registrar el evento "Enter" en el input para que sea equivalente a añadir
   // TODO: pintar el estado inicial (lista + resumen)
     
-  notaInput.addEventListener("keydown",(e) => {
-    if (e.key === "Enter"){
+  notaInput.addEventListener("keydown",(event) => {
+    if (event.key === "Enter"){
+      event.preventDefault //no hace falta, pero es por buenas practicas
       agregarNota();
     }
   });
@@ -85,6 +88,8 @@ function init() {
   ascendente.addEventListener("click",ordenarAsc);
   descendente.addEventListener("click",ordenarDesc);
   limpiar.addEventListener("click",limpiarTodo);
+
+  render();
 
 };
 
@@ -112,8 +117,13 @@ function agregarNota() {
   const valor = notaInput.value;
   const numero = Number(valor);
   
-  if (isNaN(numero) || numero>10 || numero<0){
-    mostrarMensaje("La nota debe estar entre 0 y 10");
+  if (notaInput.value.trim()===""){
+    mostrarMensaje("ERROR: Debe introducir un número válido")
+    return;
+  }
+
+  if (isNaN(numero) || numero>10 || numero<0){ //isNaN no es necesario pq en el html el boton esta como type="number"
+    mostrarMensaje("ERROR: La nota debe estar entre 0 y 10");
     return;
   }
 
@@ -158,7 +168,8 @@ function ordenarDesc() {
 function limpiarTodo() {
   // TODO: vaciar el array de notas
   // TODO: llamar a render()
-  notas=[];
+  
+  notas.length=0; //se puede hacer tambien -> notas=[]; (esta asignando un nuevo espacio en memoria)
   render();
 
 }
@@ -191,13 +202,20 @@ function pintarLista() {
   // TODO: recorrer "notas" y crear un <li> por cada nota
   // TODO: añadir cada <li> al <ul>
 
-  salidaNotas.innerHTML="";
+  salidaNotas.innerHTML=""; //se suele usar mejor -> salidaNotas.textContent=""
 
   for (let i=0;i<notas.length;i++){
     const li = document.createElement("li");
     li.textContent = notas[i];
     salidaNotas.appendChild(li);
   }
+  /* se puede usar este tipo de for (for...of), que se usa para recorrer objetos
+  for  (const nota of notas){
+    const li = document.createElement("li");
+    li.textContent = nota;
+    salidaNotas.appendChild(li);
+  }
+    */
 }
 
 /**
@@ -221,12 +239,12 @@ function pintarResumen() {
   }else {
     resumen.innerHTML=`
     Total de notas: ${notas} </br>
-    Media: ${calcularMedia(notas)} </br>
+    Media: ${calcularMedia(notas).toFixed(2)} </br> 
     Nota más alta: ${calcularMax(notas)} </br>
     Nota más baja: ${calcularMin(notas)} </br>
     Número de aprobados: ${contarAprobados(notas)} </br>
     `;
-  };
+  };//toFixed(2) para fijar en 2 decimales
 
 };
 
@@ -325,7 +343,7 @@ function mostrarMensaje(texto) {
 
     setTimeout(() => {
         mensajeError.textContent="";
-    },2000);
+    },TIEMPO_MENSAJE_ERROR);
 }
 
 /**
